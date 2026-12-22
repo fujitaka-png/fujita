@@ -1,0 +1,35 @@
+; 選択 → フラグ → 判定 → 再選択を試すための独立サンプル
+[title name="航路テスト"]
+[hidemenubutton]
+[layopt layer="0" visible=true]
+[layopt layer="message" visible=false]
+
+*choose
+[cm]
+[free name="caption" layer="0" time=0]
+[eval exp="f.beacon=-1;f.port='select'"]
+[ptext layer="0" name="caption" x=370 y=154 size=42 color=0xffffff text="灯台の合図を選んでください"]
+[glink name="on" color="blue" x=405 y=305 width=440 size=30 text="点灯" target="*light" keyfocus="1"]
+[glink name="off" color="black" x=405 y=425 width=440 size=30 text="消灯" target="*dark" keyfocus="2"]
+[s]
+*light
+[eval exp="f.beacon=1"]
+[jump target="*judge"]
+*dark
+[eval exp="f.beacon=0"]
+[jump target="*judge"]
+*judge
+[cm]
+[free name="caption" layer="0" time=0]
+[if exp="f.beacon===1"]
+[eval exp="f.port='north'"]
+[ptext layer="0" name="caption" x=424 y=203 size=42 color=0xffdf87 text="北の港へ向かいます"]
+[elsif exp="f.beacon===0"]
+[eval exp="f.port='south'"]
+[ptext layer="0" name="caption" x=424 y=203 size=42 color=0x94ebfa text="南の港へ向かいます"]
+[else]
+[eval exp="f.port='invalid'"]
+[ptext layer="0" name="caption" x=410 y=203 size=42 text="合図を確認してください"]
+[endif]
+[glink name="retry" color="blue" x=405 y=388 width=440 size=30 text="選び直す" target="*choose" keyfocus="1"]
+[s]

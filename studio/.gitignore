@@ -1,0 +1,10 @@
+.local/
+work/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.log
+node_modules/
+.hyperframes/
+renders/

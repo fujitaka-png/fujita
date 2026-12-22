@@ -1,0 +1,12 @@
+cmake==4.5.1
+decorator==5.3.2
+ImageIO==2.39.0
+imageio-ffmpeg==0.8.2
+moviepy==2.2.1
+numpy==2.5.5
+packaging==26.4
+pillow==11.3.0
+proglog==0.1.12
+python-dotenv==1.2.4
+tqdm==4.70.2
+yt-dlp==2026.12.12
